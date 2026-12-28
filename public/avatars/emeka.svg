@@ -1,0 +1,22 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="av38"><circle cx="100" cy="100" r="96"/></clipPath></defs>
+  <g clip-path="url(#av38)">
+    <circle cx="100" cy="100" r="96" fill="#C6F0D9"/>
+    <circle cx="54.2" cy="86" r="16.5" fill="#151515"/><circle cx="57.3" cy="72.8" r="16.5" fill="#151515"/><circle cx="64.3" cy="61.1" r="16.5" fill="#151515"/><circle cx="74.3" cy="51.9" r="16.5" fill="#151515"/><circle cx="86.6" cy="46" r="16.5" fill="#151515"/><circle cx="100" cy="44" r="16.5" fill="#151515"/><circle cx="113.4" cy="46" r="16.5" fill="#151515"/><circle cx="125.7" cy="51.9" r="16.5" fill="#151515"/><circle cx="135.7" cy="61.1" r="16.5" fill="#151515"/><circle cx="142.7" cy="72.8" r="16.5" fill="#151515"/><circle cx="145.8" cy="86" r="16.5" fill="#151515"/><circle cx="54.2" cy="86" r="13" fill="#1A120D"/><circle cx="57.3" cy="72.8" r="13" fill="#1A120D"/><circle cx="64.3" cy="61.1" r="13" fill="#1A120D"/><circle cx="74.3" cy="51.9" r="13" fill="#1A120D"/><circle cx="86.6" cy="46" r="13" fill="#1A120D"/><circle cx="100" cy="44" r="13" fill="#1A120D"/><circle cx="113.4" cy="46" r="13" fill="#1A120D"/><circle cx="125.7" cy="51.9" r="13" fill="#1A120D"/><circle cx="135.7" cy="61.1" r="13" fill="#1A120D"/><circle cx="142.7" cy="72.8" r="13" fill="#1A120D"/><circle cx="145.8" cy="86" r="13" fill="#1A120D"/>
+    <path d="M32 212 Q34 158 100 152 Q166 158 168 212 Z" fill="#3B82F6" stroke="#151515" stroke-width="4"/>
+    <path d="M86 128 L86 154 Q100 164 114 154 L114 128 Z" fill="#B97A4F" stroke="#151515" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="58" cy="102" rx="8" ry="11" fill="#B97A4F" stroke="#151515" stroke-width="4"/>
+    <ellipse cx="142" cy="102" rx="8" ry="11" fill="#B97A4F" stroke="#151515" stroke-width="4"/>
+    <ellipse cx="100" cy="98" rx="42" ry="46" fill="#B97A4F" stroke="#151515" stroke-width="4"/>
+    
+    <ellipse cx="76" cy="112" rx="7" ry="4" fill="#FF7A8A" opacity="0.28"/>
+    <ellipse cx="124" cy="112" rx="7" ry="4" fill="#FF7A8A" opacity="0.28"/>
+    <path d="M57 98 Q54 52 100 50 Q146 52 143 98 Q140 74 128 70 Q100 62 72 70 Q60 74 57 98 Z" fill="#1A120D" stroke="#151515" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="84" cy="98" rx="9" ry="10.5" fill="#fff" stroke="#151515" stroke-width="3.5"/><circle cx="85" cy="94" r="4.8" fill="#151515"/><circle cx="86.6" cy="92.2" r="1.5" fill="#fff"/><ellipse cx="116" cy="98" rx="9" ry="10.5" fill="#fff" stroke="#151515" stroke-width="3.5"/><circle cx="117" cy="94" r="4.8" fill="#151515"/><circle cx="118.6" cy="92.2" r="1.5" fill="#fff"/>
+    <path d="M74 82 Q84 72 94 79" stroke="#151515" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M106 79 Q116 72 126 82" stroke="#151515" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M99 103 Q104 110 97 112" stroke="#151515" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.6"/>
+    <path d="M88 121 Q100 132 112 121" stroke="#151515" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g fill="rgba(255,255,255,0.18)" stroke="#151515" stroke-width="3.5"><rect x="71" y="87" width="26" height="22" rx="9"/><rect x="103" y="87" width="26" height="22" rx="9"/></g><path d="M97 96 Q100 93 103 96 M71 95 L60 92 M129 95 L140 92" stroke="#151515" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  </g>
+  <circle cx="100" cy="100" r="96" fill="none" stroke="#151515" stroke-width="6"/>
+</svg>
