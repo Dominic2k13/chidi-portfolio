@@ -1,63 +1,44 @@
-import { motion } from 'framer-motion';
 import { FaArrowRight } from 'react-icons/fa';
-import PhoneMock from './PhoneMock';
-import { CLASS_PROFILE } from '../contact';
-
-// Each step is taller than the last; the final one turns green.
-const steps = [
-  { h: 6, color: '#FFB30F' },
-  { h: 12, color: '#FF9F0F', avatar: 'kemi' },
-  { h: 19, color: '#FF8A12' },
-  { h: 28, color: '#FF7416', avatar: 'emeka' },
-  { h: 40, color: '#FB5A17' },
-  { h: 54, color: '#F04416' },
-  { h: 70, color: '#E6340F' },
-  { h: 86, color: '#00A35C', avatar: 'ada' },
-];
+import { areas } from '../content/navigation';
+import { profile } from '../content/profile';
 
 export default function Hero() {
-  return (
-    <section id="top" className="hero">
-      <div className="steps" aria-hidden="true">
-        {steps.map((s, i) => (
-          <motion.div
-            key={s.h}
-            style={{ height: `${s.h}%`, background: s.color, transformOrigin: 'bottom' }}
-            initial={{ y: '100%' }}
-            animate={{ y: 0 }}
-            transition={{ delay: i * 0.07, duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
-          >
-            {s.avatar && <img src={`/avatars/${s.avatar}.svg`} alt="" />}
-          </motion.div>
-        ))}
-      </div>
+  const portrait = profile.portrait || profile.photo;
 
-      <div className="wrap hero-grid">
-        <div className="hero-text">
-          <p className="hello">Hi, I'm Ijeoma Chidiebere, a fullstack developer.</p>
-          <h1>I build apps that move people forward.</h1>
-          <div className="latest">
-            <img src="/work/classprofile-logo.webp" alt="Class Profile" width="600" height="337" />
-            <p>
-              My latest project is a social learning network where Nigerian students study
-              for JAMB, WAEC, NECO and GCE together.
-            </p>
+  return (
+    <section id="home" className="hero">
+      <div className="wrap">
+        <div className="hero-grid">
+          <div className="hero-text">
+            <h1>I build, teach, explore and <span>grow.</span></h1>
+            <p className="lead">{profile.intro}</p>
+            <div className="actions">
+              <a className="btn btn-primary" href="#projects">
+                Explore my projects <FaArrowRight aria-hidden="true" />
+              </a>
+              <a className="btn btn-quiet" href="#about">More about me</a>
+            </div>
           </div>
-          <div className="actions">
-            <a className="btn btn-ink" href={CLASS_PROFILE} target="_blank" rel="noopener noreferrer">
-              Visit Class Profile <FaArrowRight aria-hidden="true" />
-            </a>
-            <a className="btn btn-white" href="#projects">See all projects</a>
+          <div className={profile.portrait ? 'portrait cutout' : 'portrait'}>
+            <div className="portrait-disc">
+              {portrait ? <img src={portrait} alt={profile.fullName} /> : <span aria-hidden="true">{profile.initials}</span>}
+            </div>
+            <ul className="roles">
+              {profile.disciplines.map((d) => <li key={d}>{d}</li>)}
+            </ul>
           </div>
         </div>
-        <motion.div
-          className="hero-phone"
-          initial={{ y: 80, rotate: 0 }}
-          animate={{ y: 0, rotate: 4 }}
-          transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}
-        >
-          <PhoneMock />
-        </motion.div>
+        <ul className="areas">
+          {areas.map((a) => (
+            <li key={a.id}>
+              <a href={`#${a.id}`}>
+                <span className="area-icon"><a.icon aria-hidden="true" /></span>
+                <span><b>{a.title}</b>{a.text}</span>
+                <FaArrowRight className="area-arrow" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

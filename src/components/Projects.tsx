@@ -1,87 +1,57 @@
-import { FaArrowRight } from 'react-icons/fa';
+import { useState } from 'react';
+import { FaArrowRight, FaGithub } from 'react-icons/fa';
+import ClassProfile from './ClassProfile';
+import { classProfile, projects } from '../content/projects';
+import type { ProjectCategory } from '../types';
 
-type Project = {
-  title: string;
-  description: string;
-  tech: string;
-  image: string;
-  ground: string;
-  /** Leave out while a site is offline and the card shows no link. */
-  live?: string;
-  logo?: boolean;
-};
-
-const projects: Project[] = [
-  {
-    title: 'RosyMax Pharmacy',
-    description: 'A pharmacy website with a product catalogue and wholesale supplies.',
-    live: 'https://rosymaxpharmacy.com/',
-    tech: 'React, Tailwind CSS',
-    image: '/work/rosymax.webp',
-    ground: '#FFC91F',
-  },
-  {
-    title: 'Highscore EdTech',
-    description: 'An education platform focused on academic excellence and student success.',
-    // Was https://highscoreedtech.com/ (the domain stopped resolving, checked 28 Dec 2026).
-    tech: 'React, Go, PostgreSQL, Tailwind CSS',
-    image: '/work/highscore.webp',
-    ground: '#7FE0B0',
-  },
-  {
-    title: 'Venny Designo',
-    description: 'A creative agency website with smooth animations and a modern design system.',
-    live: 'https://venny-designo.netlify.app/',
-    tech: 'React, Tailwind CSS, Framer Motion',
-    image: '/work/venny.webp',
-    ground: '#FFB3A0',
-  },
-  {
-    title: 'JDPC Enugu',
-    description:
-      'The website of the Justice, Development and Peace Commission, Enugu Diocese, a faith-based NGO working on social justice, good governance and community development.',
-    live: 'https://jdpc.netlify.app/',
-    tech: 'React, TypeScript, Tailwind CSS, Framer Motion',
-    image: '/work/jdpc.webp',
-    ground: '#8FD3FF',
-    logo: true,
-  },
-  {
-    title: 'Lushosa',
-    description: 'An elegant storefront for hair bundles and wigs.',
-    live: 'https://lushosafrontend.vercel.app/',
-    tech: 'React, TypeScript, Tailwind CSS',
-    image: '/work/lushosa.webp',
-    ground: '#FFB8DA',
-  },
-  {
-    title: 'Maria Rosa Mystica Parish',
-    description: 'The parish website, with events, sermons and community information.',
-    // Was https://mariarosamysticaparish.org/ (the domain stopped resolving, checked 28 Dec 2026).
-    tech: 'React, Tailwind CSS',
-    image: '/work/maria-rosa.webp',
-    ground: '#CDBBFF',
-  },
+const labels: [ProjectCategory, string][] = [
+  ['Website', 'Websites'],
+  ['Web app', 'Web apps'],
+  ['Mobile app', 'Mobile apps'],
+  ['Backend', 'Backend systems'],
+  ['Other', 'Other'],
 ];
+const used = new Set([classProfile, ...projects].flatMap((p) => p.categories));
+const filters = labels.filter(([c]) => used.has(c));
 
 export default function Projects() {
+  const [filter, setFilter] = useState<ProjectCategory | null>(null);
+  const shown = projects.filter((p) => !filter || p.categories.includes(filter));
+
   return (
     <section id="projects" className="band">
       <div className="wrap">
-        <h2>More projects I've designed and built</h2>
+        <h2>Projects I've designed and built</h2>
+        <div className="filters" role="group" aria-label="Filter projects by type">
+          <button type="button" aria-pressed={!filter} onClick={() => setFilter(null)}>All</button>
+          {filters.map(([c, label]) => (
+            <button key={c} type="button" aria-pressed={filter === c} onClick={() => setFilter(c)}>{label}</button>
+          ))}
+        </div>
+        {(!filter || classProfile.categories.includes(filter)) && <ClassProfile />}
         <div className="projects">
-          {projects.map((p) => (
-            <article key={p.title} style={{ background: p.ground }}>
-              <div className={p.logo ? 'shot logo' : 'shot'}>
-                <img src={p.image} alt={p.logo ? `${p.title} logo` : `${p.title} website`} loading="lazy" />
+          {shown.map((p) => (
+            <article key={p.title} className="card">
+              <div className={p.fit ? `shot ${p.fit}` : 'shot'}>
+                <img src={p.image} alt={p.fit === 'logo' ? `${p.title} logo` : `${p.title} website`} loading="lazy" />
               </div>
               <h3>{p.title}</h3>
               <p>{p.description}</p>
-              <p className="tech">{p.tech}</p>
-              {p.live && (
-                <a className="btn btn-ink" href={p.live} target="_blank" rel="noopener noreferrer" aria-label={`Visit the ${p.title} site`}>
-                  Visit site <FaArrowRight aria-hidden="true" />
-                </a>
+              {(p.role || p.status) && <p className="meta">{[p.role, p.status].filter(Boolean).join(', ')}</p>}
+              <p className="meta">{p.tech}</p>
+              {(p.live || p.github) && (
+                <div className="links">
+                  {p.live && (
+                    <a href={p.live} target="_blank" rel="noopener noreferrer" aria-label={`Visit the ${p.title} site`}>
+                      Visit site <FaArrowRight aria-hidden="true" />
+                    </a>
+                  )}
+                  {p.github && (
+                    <a href={p.github} target="_blank" rel="noopener noreferrer" aria-label={`${p.title} code on GitHub`}>
+                      <FaGithub aria-hidden="true" /> Code
+                    </a>
+                  )}
+                </div>
               )}
             </article>
           ))}

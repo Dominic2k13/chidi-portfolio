@@ -1,0 +1,29 @@
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #e9ecf1;
+  --text: #111827;
+  --muted: #536074;
+  --border: #dfe3e9;
+  --accent: #64748b;
+  --primary: #111827;
+  --on-primary: #ffffff;
+  --shadow: 0 1px 2px rgb(17 24 39 / .04), 0 10px 28px rgb(17 24 39 / .05);
+  --display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --body: "Onest", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #111827;
+  --surface: #1d2431;
+  --surface-2: #2b3342;
+  --text: #f9fafb;
+  --muted: #a7afbc;
+  --border: #374151;
+  --accent: #94a3b8;
+  --primary: #e2e8f0;
+  --on-primary: #111827;
+  --shadow: none;
+  color-scheme: dark;
+}
